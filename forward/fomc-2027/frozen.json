@@ -1,0 +1,114 @@
+{
+ "version": "fomc-2027-forward-test-v1",
+ "study_commit": "8c5627c9b7aed24d1c97b539b899fe5c9cacd420",
+ "meetings": {
+  "2027-01-27": "January 26-27",
+  "2027-03-17": "March 16-17*",
+  "2027-04-28": "April 27-28",
+  "2027-06-09": "June 8-9*",
+  "2027-07-28": "July 27-28",
+  "2027-09-15": "September 14-15*",
+  "2027-10-27": "October 26-27",
+  "2027-11-17": "November 16-17*"
+ },
+ "model": {
+  "served_name": "phi-4",
+  "build_info": "b1-7339054",
+  "n_ctx": 16384,
+  "weights_file": "phi-4-Q8_0.gguf",
+  "weights_sha256": "f68df5d3a22a01ea9ec547741f42ee7fedbf949bf42ef526fb1944fa0cfaa110",
+  "source": "https://huggingface.co/microsoft/phi-4-gguf/resolve/6edc2ef6664b739a8e11e62f2672ff6afe0c15ac/phi-4-Q8_0.gguf"
+ },
+ "pins": {
+  "sources": {
+   "documents.py": "371d415cdca082b210ca642f8153eaff937bd7921cfbbc67c6867279673dbd25",
+   "encoders.py": "29f2ad8d4a4f6a8ec4c00fc20accf44dd1f6958c093faaaeba74da2d169af666",
+   "lexicon.py": "3fc7d57e648145143107e4437bf4857066f45bf9fe580e65dbfc2a4217de3f2a",
+   "llm.py": "ec45b3e8279b602f610c6847484490ca1b381e91359904aaeb588ae29b9b3665",
+   "sources/fomc/extraction.py": "8df674bd4248c13d00d339a16cbb0da8c2896d7abb67d7609fea7a6250011513",
+   "sources/fomc/forward_test.py": "dbed7f42659299be4d017add232f0001b3eec968175ade2cf281577cb1cf51b5",
+   "sources/fomc/prompts.py": "36db7b0ede5edf18341ae69c404ed0d6952d62d0fd1d7a492c956fca890bd0f0",
+   "sources/fomc/statements.py": "5cc48b11ba036739553db9990abbb7cb35b598ff7438053f90f2ca6c18a0d0ea",
+   "sources/fomc/usmpd.py": "9f709dcf4e8051229071b87cc9527eceecf761313690a6049452d4bc188195d2"
+  },
+  "prompt": {
+   "version": "fomc-statement-prompt-v2",
+   "sha256": "833c3c9290be23b4376182f2a99ac46f80b4796bd5aad5a5078bf96b604c3f39"
+  },
+  "repair_prompt": {
+   "version": "fomc-repair-v1",
+   "sha256": "d53abb24a7116321955173026e969d61ebdd509a46e676a2eb33ee019a7d1c03",
+   "max_repairs": 1
+  },
+  "schema": {
+   "version": "fomc-statement-v1",
+   "sha256": "446098bb473391daa061e93d4135370a243e27199e3f73e59474af34984caf8a"
+  },
+  "decoding": {
+   "temperature": 0.0,
+   "seed": 0,
+   "max_tokens": 2048
+  },
+  "stance_fields": [
+   "forward_guidance",
+   "inflation_assessment",
+   "labor_market_assessment",
+   "growth_assessment",
+   "balance_sheet"
+  ],
+  "finbert": {
+   "model_id": "ProsusAI/finbert",
+   "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "weights_sha256": "e5897858ff819aad7629b96ce521ae5477952d03634ef5dd30ed2d76357a9f00",
+   "splitter_version": "1"
+  },
+  "loughran_mcdonald": {
+   "version": "1993-2025",
+   "sha256": "e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d"
+  }
+ },
+ "canaries_sha256": "b37161ffb7a8c31a5323335209c1a17a634c024cbd28ae38135abe236a3d908e",
+ "regression": {
+  "n": 243,
+  "first": "1994-02-04",
+  "last": "2026-10-28",
+  "outcome": "d_UST2Y_30m_bp",
+  "full": {
+   "coefficients": {
+    "const": -0.21128667039132654,
+    "llm_tone": 1.3813309944469878,
+    "MP1_bp": 0.3070043533667657,
+    "lm_net_negative": -34.046051291927974,
+    "finbert_net_negative": -0.021140039721082332
+   }
+  },
+  "baseline": {
+   "coefficients": {
+    "const": -0.47713999656483547,
+    "MP1_bp": 0.3274448522085941,
+    "lm_net_negative": -34.703925962529794,
+    "finbert_net_negative": -2.3343962672086254
+   }
+  },
+  "means": {
+   "llm_tone": 0.01536351165980796,
+   "MP1_bp": -1.00441767555934,
+   "lm_net_negative": -0.0004435883360846261,
+   "finbert_net_negative": -0.13284926683198595
+  },
+  "sds": {
+   "llm_tone": 0.7437353253433365,
+   "MP1_bp": 6.878506414218687,
+   "lm_net_negative": 0.011394607488253406,
+   "finbert_net_negative": 0.20448786139606376
+  },
+  "residual_sd_bp": 5.072531335114812,
+  "press_conference_residual_sd_bp": 4.455937083274153,
+  "press_conference_n": 96
+ },
+ "estimated_from": {
+  "data/processed/fomc/study_table.csv": "d95c796523fd9fcda591c23e8a33bf1a1e9a6d66671412afad32fd6a28356042",
+  "data/interim/fomc/press_conferences.jsonl": "c19c6cead0f904569024c3139bfa90e0b2e041b5501427e16b9d8b757138f55f",
+  "data/interim/fomc/extractions/phi-4.jsonl": "f08c64b2fd94e885b7a36a1d6d0aed6a91313790f1c04659ec023af0d06e51a2"
+ }
+}

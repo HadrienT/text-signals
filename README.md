@@ -127,7 +127,7 @@ data/                         local data (see data/README.md); data/labels/ is v
 
 | # | Corpus | Question | Status |
 |---|---|---|---|
-| 1 | FOMC statements, minutes, press conferences | Does an LLM policy-tone score explain 2-year yield moves on announcement days, and does it survive look-ahead tests? | complete: [report](reports/fomc.md), [protocol](docs/case-studies/fomc.md) |
+| 1 | FOMC statements, minutes, press conferences | Does an LLM policy-tone score explain 2-year yield moves on announcement days, and does it survive look-ahead tests? | complete: [report](reports/fomc.md), [protocol](docs/case-studies/fomc.md); [forward test on the 2027 meetings](docs/case-studies/fomc-2027-forward-test.md) proposed |
 | – | SEC filings, earnings calls, other central banks | to be defined | – |
 
 A new corpus needs a source module, an extraction schema and a protocol; the core is shared.
