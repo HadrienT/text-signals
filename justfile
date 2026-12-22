@@ -66,3 +66,8 @@ whitepaper:
     for _ in 1 2; do pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$out" fomc_whitepaper.tex > "$out/build.log"; done
     cp "$out/fomc_whitepaper.pdf" fomc_whitepaper.pdf
     echo "reports/fomc_whitepaper.pdf"
+
+# Forward test on the 2027 meetings (docs/case-studies/fomc-2027-forward-test.md):
+# check | predict --date 2027-01-27 | reproduce --stored | evaluate | power
+forward-fomc +args:
+    uv run python -m text_signals.sources.fomc.forward_test {{args}}
